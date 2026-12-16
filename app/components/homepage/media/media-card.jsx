@@ -9,13 +9,13 @@ function MediaCard({ media }) {
       <div className="h-full flex flex-col border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group cursor-pointer">
         
         {/* Image */}
-        <div className="h-44 lg:h-52 w-full overflow-hidden rounded-t-lg">
+        <div className="h-44 lg:h-52 w-full overflow-hidden rounded-t-lg relative flex items-center justify-center" style={{ backgroundColor: media?.background_color }}>
           <Image
             src={media?.cover_image}
-            height={1080}
             width={1920}
+            height={1080}
             alt=""
-            className="h-full w-full group-hover:scale-110 transition-all duration-300"
+            className="w-auto h-[90%] max-w-[90%] object-contain group-hover:scale-[1.11] transition-transform duration-300"
           />
         </div>
 
