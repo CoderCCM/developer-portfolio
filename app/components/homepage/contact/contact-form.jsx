@@ -107,17 +107,17 @@ function ContactForm() {
               All fiels are required!
             </p>}
           <button
-            className="flex items-center gap-1 hover:gap-3 rounded-full bg-orange-600 px-3 md:px-8 py-3 md:py-4 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center gap-1 hover:gap-3 rounded-full bg-orange-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             onClick={handleSendMail}
             disabled={isLoading}
           >
             {isLoading ? (
               <span>Sending Message...</span>
             ) : (
-              <>
-                <span>Send Message</span>
-                <TbMailForward size={16} />
-              </>
+              <span className="flex items-center gap-1">
+                Send Message
+                <TbMailForward size={20} />
+              </span>
             )}
           </button>
           </div>
