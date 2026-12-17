@@ -42,7 +42,7 @@ function HeroSection() {
             <Link
               href={personalData.linkedIn}
               target='_blank'
-              className="transition-all text-white hover:scale-125 duration-300"
+              className="transition-all text-white hover:scale-125 hover:bg-white hover:text-[#0A66C2] rounded-xs duration-300"
             >
               <BsLinkedin size={30} />
             </Link>
