@@ -62,7 +62,7 @@ function ContactForm() {
           <div className="flex flex-col gap-2">
             <label className="text-base">Your Name: </label>
             <input
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
+              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-orange-600 ring-0 outline-0 transition-all duration-300 px-3 py-2"
               type="text"
               maxLength="100"
               required={true}
@@ -75,7 +75,7 @@ function ContactForm() {
           <div className="flex flex-col gap-2">
             <label className="text-base">Your Email: </label>
             <input
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
+              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-orange-600 ring-0 outline-0 transition-all duration-300 px-3 py-2"
               type="email"
               maxLength="100"
               required={true}
@@ -83,7 +83,7 @@ function ContactForm() {
               onChange={(e) => setUserInput({ ...userInput, email: e.target.value })}
               onBlur={() => {
                 checkRequired();
-                setError({ ...error, email: !isValidEmail(userInput.email) });
+                setError({ ...error, email: userInput.email ? !isValidEmail(userInput.email) : false });
               }}
             />
             {error.email && <p className="text-sm text-red-400">Please provide a valid email!</p>}
@@ -92,7 +92,7 @@ function ContactForm() {
           <div className="flex flex-col gap-2">
             <label className="text-base">Your Message: </label>
             <textarea
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
+              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-orange-600 ring-0 outline-0 transition-all duration-300 px-3 py-2"
               maxLength="500"
               name="message"
               required={true}
@@ -106,21 +106,20 @@ function ContactForm() {
             {error.required && <p className="text-sm text-red-400">
               All fiels are required!
             </p>}
-            <button
-              className="flex items-center gap-1 hover:gap-3 rounded-full bg-orange-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
-              role="button"
-              onClick={handleSendMail}
-              disabled={isLoading}
-            >
-              {
-                isLoading ?
-                <span>Sending Message...</span>:
-                <span className="flex items-center gap-1">
-                  Send Message
-                  <TbMailForward size={20} />
-                </span>
-              }
-            </button>
+          <button
+            className="flex items-center gap-1 hover:gap-3 rounded-full bg-orange-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            onClick={handleSendMail}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <span>Sending Message...</span>
+            ) : (
+              <span className="flex items-center gap-1">
+                Send Message
+                <TbMailForward size={20} />
+              </span>
+            )}
+          </button>
           </div>
         </div>
       </div>
