@@ -8,14 +8,18 @@ import Footer from "./components/footer";
 import ScrollToTop from "./components/helper/scroll-to-top";
 import Navbar from "./components/navbar";
 import "./css/card.scss";
-import "./css/globals.scss";
+import "./css/globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "Portfolio of Connor Magnuson - Software Developer",
   description:
     "This is the portfolio of Full-Stack Software Engineer Connor Magnuson.",
-    viewport: "width=device-width, initial-scale=1.0"
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
