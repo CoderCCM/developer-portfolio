@@ -33,7 +33,7 @@
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "autoprefixer": "latest",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "sass": "^1.109.0",
     "tailwindcss": "latest"
