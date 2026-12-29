@@ -35,7 +35,7 @@
     "autoprefixer": "latest",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "tailwindcss": "latest"
   }
 }
